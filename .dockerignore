@@ -1,0 +1,6 @@
+.git
+node_modules
+e2e
+tests
+docs
+*.md

@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Hisaab: pitch deck</title>
+<style>
+  @page { size: 1280px 720px; margin: 0; }
+  :root { --paper:#F3EFE6; --card:#FFFDF8; --line:#E4DCCB; --ink:#1B1A17; --ink2:#57524A; --muted:#8C8576; --y:#FFC21A; --brick:#B4461D; --ok:#1E7A4C; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: "Segoe UI", system-ui, sans-serif; color: var(--ink); background: #ccc; }
+  [lang=hi] { font-family: "Nirmala UI", "Noto Sans Devanagari", "Segoe UI", sans-serif; }
+  [lang=kn] { font-family: "Nirmala UI", "Noto Sans Kannada", "Segoe UI", sans-serif; }
+  .s { width: 1280px; height: 720px; background: var(--paper); position: relative; overflow: hidden; page-break-after: always; padding: 64px 80px; display: flex; flex-direction: column; }
+  .s.dark { background: var(--ink); color: #F7F1E3; }
+  .tag { font-size: 14px; letter-spacing: .12em; text-transform: uppercase; color: var(--brick); font-weight: 700; margin: 0 0 18px; }
+  .dark .tag { color: var(--y); }
+  h1 { font-size: 64px; line-height: 1.02; letter-spacing: -.03em; margin: 0 0 22px; font-weight: 800; }
+  h2 { font-size: 44px; line-height: 1.08; letter-spacing: -.02em; margin: 0 0 26px; font-weight: 800; max-width: 1000px; }
+  .hl { background: linear-gradient(transparent 60%, var(--y) 60%, var(--y) 92%, transparent 92%); }
+  .dark .hl { background: none; color: var(--y); }
+  p, li { font-size: 22px; line-height: 1.42; color: var(--ink2); }
+  .dark p, .dark li { color: #D9D2C2; }
+  ul { padding-left: 24px; margin: 0; } li { margin-bottom: 10px; }
+  b { color: var(--ink); } .dark b { color: #fff; }
+  .foot { position: absolute; left: 80px; right: 80px; bottom: 28px; display: flex; justify-content: space-between; font-size: 13px; color: var(--muted); }
+  .mark { display: inline-grid; place-items: center; width: 44px; height: 44px; border-radius: 13px; background: var(--y); color: var(--ink); font-weight: 900; font-size: 26px; margin-right: 14px; vertical-align: middle; }
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; flex: 1; }
+  .grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 20px; padding: 22px 24px; }
+  .card h3 { margin: 0 0 8px; font-size: 22px; }
+  .card p { font-size: 18px; margin: 0; }
+  .dark .card { background: #26241F; border-color: #3A372F; }
+  .num { font-size: 64px; font-weight: 800; letter-spacing: -.03em; line-height: 1; color: var(--ink); }
+  .dark .num { color: var(--y); }
+  .src { font-size: 13px; color: var(--muted); margin-top: 8px; }
+  .quote { font-size: 30px; line-height: 1.35; color: var(--ink); font-weight: 600; border-left: 6px solid var(--y); padding-left: 22px; margin: 8px 0 22px; }
+  .dark .quote { color: #fff; }
+  .phone { width: 250px; height: 380px; object-fit: cover; object-position: top; border-radius: 26px; border: 6px solid #1B1A17; box-shadow: 0 20px 40px -20px rgba(0,0,0,.5); display: block; }
+  .phones { display: flex; gap: 22px; align-items: flex-start; }
+  .phones figure { margin: 0; width: 250px; }
+  .phones figcaption { font-size: 15px; color: var(--ink2); margin-top: 10px; line-height: 1.35; }
+  .phones figcaption b { display: block; font-size: 16px; }
+  .flow { display: grid; grid-template-columns: repeat(5, 1fr); gap: 14px; margin-top: 10px; }
+  .step { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 18px; }
+  .step i { font-style: normal; display: inline-grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; background: var(--ink); color: var(--y); font-weight: 800; font-size: 15px; }
+  .step h4 { margin: 10px 0 6px; font-size: 19px; }
+  .step p { font-size: 15.5px; margin: 0; line-height: 1.38; }
+  table { border-collapse: collapse; width: 100%; font-size: 18px; }
+  td, th { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--line); vertical-align: top; color: var(--ink2); }
+  th { color: var(--ink); font-size: 15px; text-transform: uppercase; letter-spacing: .06em; }
+  td b { color: var(--ink); }
+  .pill { display: inline-block; font-size: 13px; font-weight: 700; padding: 3px 10px; border-radius: 99px; background: #E3F2E8; color: var(--ok); }
+  .pill.demo { background: #FFF2C7; color: #7A5A00; }
+  .pill.no { background: #F1ECE2; color: var(--muted); }
+  .pipe { display: flex; align-items: stretch; gap: 10px; margin: 6px 0 26px; }
+  .pipe div { flex: 1; background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 14px; font-size: 16px; color: var(--ink2); }
+  .pipe div b { display: block; font-size: 17px; margin-bottom: 4px; }
+  .pipe span { align-self: center; font-size: 24px; color: var(--muted); }
+  .phase { border-top: 4px solid var(--y); }
+  .small li { font-size: 18px; margin-bottom: 7px; }
+  .sources li { font-size: 15px; margin-bottom: 8px; }
+</style>
+</head>
+<body>
+
+<!-- 1 -->
+<section class="s dark">
+  <p class="tag">India Runs on Voice · Round 2 · Livelihoods</p>
+  <div style="margin-top:70px"><span class="mark">✓</span><span style="font-size:30px;font-weight:800;vertical-align:middle" lang="hi">हिसाब</span><span style="font-size:22px;color:#9C9483;margin-left:10px;vertical-align:middle">Hisaab</span></div>
+  <h1 style="margin-top:34px;font-size:78px">The worker’s own register,<br><span class="hl">spoken.</span></h1>
+  <p style="font-size:26px;max-width:900px">A voice wage diary for India’s daily-wage construction workers. Ten seconds of speech after work becomes a record that settles payday and proves 90 days of work for the welfare board.</p>
+  <div class="foot"><span>Working prototype · runs in the browser · no API keys</span><span>1</span></div>
+</section>
+
+<!-- 2 -->
+<section class="s">
+  <p class="tag">The problem</p>
+  <h2>On payday, the only record is <span class="hl">the contractor’s notebook.</span></h2>
+  <div class="grid2">
+    <div>
+      <p class="quote" lang="hi">“तुमने 5 दिन किए, 6 नहीं।”<br>“500 एडवांस पहले ही ले चुके हो।”</p>
+      <p>Full days, half days, overtime and advances are written by one side only. The worker counts on their fingers; the register wins. A lost day is a lost day’s food.</p>
+    </div>
+    <div class="card" style="align-self:start">
+      <h3>Who is in the conversation</h3>
+      <p style="margin-bottom:10px">On one Bengaluru site: a Bhojpuri speaker from Bihar, a Bengali speaker, an Odia speaker, local Kannada workers, and a contractor who reads Kannada or Hindi.</p>
+      <p>Many workers cannot read or write comfortably. Pay is weekly or fortnightly, so the argument comes back every payday.</p>
+    </div>
+  </div>
+  <div class="foot"><span>Hisaab</span><span>2</span></div>
+</section>
+
+<!-- 3 -->
+<section class="s">
+  <p class="tag">Why it matters beyond payday</p>
+  <h2>The welfare money exists. <span class="hl">The proof doesn’t.</span></h2>
+  <div class="grid3" style="margin-top:6px">
+    <div class="card"><div class="num">90 days</div><p style="margin-top:12px">of construction work in the preceding 12 months is the condition to register as a beneficiary with a state welfare board.</p><p class="src">BOCW Act, 1996, Section 12</p></div>
+    <div class="card"><div class="num">~5.7 cr</div><p style="margin-top:12px">workers registered with Building &amp; Other Construction Workers Welfare Boards across states and UTs (30 June 2024).</p><p class="src">Ministry of Labour &amp; Employment, PIB, Aug 2024</p></div>
+    <div class="card"><div class="num">₹38,209 cr</div><p style="margin-top:12px">lying with the welfare boards across the country, from the construction cess collected for workers (as of Nov 2022).</p><p class="src">Rajya Sabha answer, Ministry of Labour, 2022</p></div>
+  </div>
+  <p style="margin-top:26px">Boards offer accident cover, pension, maternity support and children’s scholarships. A worker with no record of their own days struggles to show the 90 days, and the contractor is the one who has to sign.</p>
+  <div class="foot"><span>Sources on the last slide</span><span>3</span></div>
+</section>
+
+<!-- 4 -->
+<section class="s">
+  <p class="tag">Users</p>
+  <h2>Two people, two languages, <span class="hl">one agreed record.</span></h2>
+  <div class="grid2">
+    <div class="card">
+      <h3>The worker <span style="font-weight:500;color:#8C8576">(illustrative persona: Ramesh, 34, from Siwan, Bihar)</span></h3>
+      <ul class="small">
+        <li>Speaks Bhojpuri and Hindi, mixed with site English: “site”, “advance”, “overtime”</li>
+        <li>Cheap Android phone, uses WhatsApp voice notes, does not type</li>
+        <li>Tired, hands dirty at the end of the shift; needs it to take 10 seconds</li>
+        <li>Wants: to be paid correctly, and to get on the welfare board</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>The contractor (thekedar)</h3>
+      <ul class="small">
+        <li>Reads Kannada or Hindi; manages 10–40 workers across sites</li>
+        <li>Already keeps a register; does not want a new app or account</li>
+        <li>Gains: fewer payday fights, a clean record if disputes come up</li>
+        <li>Needs: one link, one tap per day, in their own language</li>
+      </ul>
+    </div>
+  </div>
+  <div class="foot"><span>Personas are illustrative, not real users</span><span>4</span></div>
+</section>
+
+<!-- 5 -->
+<section class="s dark">
+  <p class="tag">The insight</p>
+  <h2 style="font-size:48px">A fair record has to be made <span class="hl">by the worker, on the day, in their own words,</span> and agreed by the contractor in theirs.</h2>
+  <div class="grid3" style="margin-top:20px">
+    <div class="card"><h3 style="color:#fff">Typing is a wall</h3><p>For a worker who can’t fill a form, a text app isn’t a weaker option. It is no option.</p></div>
+    <div class="card"><h3 style="color:#fff">Speech is how they already work</h3><p>Sites run on talk and WhatsApp voice notes. Ten seconds of speech fits the end of a shift; a form does not.</p></div>
+    <div class="card"><h3 style="color:#fff">Voice bridges languages</h3><p>The worker speaks Hindi or Bhojpuri; the contractor answers by voice in Kannada. Neither has to read the other’s script.</p></div>
+  </div>
+  <div class="foot"><span>Hisaab</span><span>5</span></div>
+</section>
+
+<!-- 6 -->
+<section class="s">
+  <p class="tag">The product: working prototype</p>
+  <h2 style="margin-bottom:18px">Speak. Hear it back. Say <span class="hl" lang="hi">हाँ</span>.</h2>
+  <div class="phones">
+    <figure><img class="phone" src="../screenshots/02-readback.png"><figcaption><b>1 · Read-back</b><span lang="hi">“आज राजू ठेकेदार के साइट पे पूरा दिन, 200 एडवांस लिया”</span> → chips + “सही है?”</figcaption></figure>
+    <figure><img class="phone" src="../screenshots/04-balance.png"><figcaption><b>2 · Payday</b><span lang="hi">“राजू जी का कितना बनता है?”</span> → spoken total + day-by-day card</figcaption></figure>
+    <figure><img class="phone" src="../screenshots/06-contractor-kn.png"><figcaption><b>3 · Contractor confirms</b>Opens in Kannada; says <span lang="kn">“ಎಲ್ಲವೂ ಸರಿ”</span> or taps ✓</figcaption></figure>
+    <figure><img class="phone" src="../screenshots/08-celebrate.png"><figcaption><b>4 · 90 days</b>Confirmed days 85 → 90; printable work record</figcaption></figure>
+  </div>
+  <div class="foot"><span>Screens from the running app</span><span>6</span></div>
+</section>
+
+<!-- 7 -->
+<section class="s">
+  <p class="tag">The core flow, end to end</p>
+  <h2>One journey, all by voice, with a button for every step.</h2>
+  <div class="flow">
+    <div class="step"><i>1</i><h4>Speak the day</h4><p>Date, contractor, full or half day, overtime and advance, from one natural sentence.</p></div>
+    <div class="step"><i>2</i><h4>Confirm or correct</h4><p>“हाँ” saves. “नहीं, आधा दिन” changes only that field. The mic re-opens by itself.</p></div>
+    <div class="step"><i>3</i><h4>Ask on payday</h4><p>Days × rate + overtime − advance, spoken. Short payments are carried forward.</p></div>
+    <div class="step"><i>4</i><h4>Contractor confirms by voice</h4><p>“राजू जी को हिसाब भेजो” sends a WhatsApp link. The contractor says <span lang="kn">“ಎಲ್ಲವೂ ಸರಿ”</span> in Kannada. No app, no account.</p></div>
+    <div class="step"><i>5</i><h4>Proof at 90</h4><p>Confirmed days count toward 90; a printable record lists every confirmed date.</p></div>
+  </div>
+  <p style="margin-top:26px"><b>Built for real speech:</b> spoken numbers (<span lang="hi">ढाई सौ, डेढ़ हज़ार, साढ़े चार सौ</span>), sound-alike names (Raaju = Raju), Bhojpuri verb forms (<i>kailin, lihlin</i>), “do” as a verb vs the number 2, and asking for only the missing piece.</p>
+  <div class="foot"><span>Hisaab</span><span>7</span></div>
+</section>
+
+<!-- 8 -->
+<section class="s">
+  <p class="tag">How it works</p>
+  <h2>Runs in the browser. No server database, no API keys.</h2>
+  <div class="pipe">
+    <div><b>Mic</b>Browser speech recognition, hi-IN, up to 4 alternatives</div><span>→</span>
+    <div><b>Understand</b>Devanagari→Latin transliteration, numbers, names, intent + slots</div><span>→</span>
+    <div><b>Dialog</b>State machine: read-back, follow-ups, corrections, checks</div><span>→</span>
+    <div><b>Reply</b>Spoken in Hindi + shown with chips and cards</div><span>→</span>
+    <div><b>Record</b>On the phone; shared by link in the URL fragment</div>
+  </div>
+  <div class="grid2" style="gap:30px">
+    <div><p><b>Deterministic on purpose.</b> The task is narrow (five fields and a few intents), and money must be exact. A rule engine is fast, testable and works without keys. An LLM can sit behind the same interface later for open-ended speech.</p></div>
+    <div><p><b>Tested.</b> 29 unit tests (parser, numbers, dialog, money, links, contractor voice) and 33 browser checks in real Edge, covering the full flow, fallbacks, mobile, tablet and desktop. Docker: <code>docker compose up --build</code>.</p></div>
+  </div>
+  <div class="foot"><span>Plain JavaScript modules · Node static server · Docker</span><span>8</span></div>
+</section>
+
+<!-- 9 -->
+<section class="s">
+  <p class="tag">When things go wrong</p>
+  <h2>Noisy sites, mixed languages, misheard numbers.</h2>
+  <table>
+    <tr><th style="width:34%">Situation</th><th>What Hisaab does</th></tr>
+    <tr><td><b>Nothing heard (noise)</b></td><td>“कुछ सुनाई नहीं दिया” and try again; after two tries, big Full / Half / No-work buttons</td></tr>
+    <tr><td><b>A piece is missing</b></td><td>Asks only for it (“किस ठेकेदार के यहाँ?”, “पूरा दिन, आधा दिन, या छुट्टी?”)</td></tr>
+    <tr><td><b>Unknown contractor</b></td><td>“Mohan नए ठेकेदार हैं। जोड़ दूँ?” → asks the daily rate → continues</td></tr>
+    <tr><td><b>Suspicious number</b></td><td>An advance over two days’ pay is double-checked; a bare amount → “ये एडवांस लिया?”</td></tr>
+    <tr><td><b>Day already logged</b></td><td>“ये उसकी जगह लिखूँ?” “नहीं” keeps the old entry</td></tr>
+    <tr><td><b>Mistake saved</b></td><td>“हटाओ” undoes the last entry</td></tr>
+    <tr><td><b>No mic / no recogniser</b></td><td>Explains why, and offers typing; a tap equivalent exists for every voice step</td></tr>
+  </table>
+  <div class="foot"><span>All of these are implemented and covered by tests</span><span>9</span></div>
+</section>
+
+<!-- 10 -->
+<section class="s">
+  <p class="tag">Honest scope</p>
+  <h2>What is real today, and what is not.</h2>
+  <table>
+    <tr><td style="width:18%"><span class="pill">Real</span></td><td>Voice input (browser recogniser, Hindi), spoken Hindi replies, on-device understanding, the money math, saved records, WhatsApp links, the Kannada/Hindi/English contractor page, the printable record</td></tr>
+    <tr><td><span class="pill demo">Demo</span></td><td>Sample history for one worker (Ramesh) so the 90-day moment can be shown; worker and contractor screens can run on one phone</td></tr>
+    <tr><td><span class="pill no">Not yet</span></td><td>Missed-call / IVR for keypad phones; native Bengali, Odia and Kannada voice input; backup and sync; any welfare-board integration</td></tr>
+  </table>
+  <p style="margin-top:22px">The record is a <b>supporting document</b>, not an official certificate. Contractor confirmation is a strong signal, not a legal signature.</p>
+  <div class="foot"><span>Hisaab</span><span>10</span></div>
+</section>
+
+<!-- 11 -->
+<section class="s">
+  <p class="tag">What it depends on</p>
+  <h2>Dependencies and the biggest risk.</h2>
+  <div class="grid2">
+    <div>
+      <ul class="small">
+        <li><b>Browser speech:</b> Chrome / Edge / Android Chrome recognisers (audio is processed by the browser’s speech service)</li>
+        <li><b>A Hindi voice</b> on the device for spoken replies (text is always shown)</li>
+        <li><b>WhatsApp</b> to carry the confirmation link</li>
+        <li><b>Smartphone access</b>; keypad-phone users need the IVR version</li>
+        <li><b>Board rules:</b> what proof each state board accepts; the Code on Social Security, 2020 is replacing the BOCW Act, so rules must be checked state by state</li>
+      </ul>
+    </div>
+    <div class="card" style="align-self:start;border-left:6px solid var(--brick)">
+      <h3>Main risk: contractors don’t confirm</h3>
+      <p style="margin-bottom:10px">A clear record removes room to underpay. If the contractor stays silent, the worker still has their own dated, spoken log: weaker, but far better than nothing.</p>
+      <p><b>Mitigation:</b> pitch it to contractors as free bookkeeping that ends payday fights; launch with builders and labour NGOs who want clean site records; let a union or NGO attest where the employer won’t.</p>
+    </div>
+  </div>
+  <div class="foot"><span>Hisaab</span><span>11</span></div>
+</section>
+
+<!-- 12 -->
+<section class="s">
+  <p class="tag">Launch plan</p>
+  <h2>Start on 10 sites in Bengaluru. Prove it. Then grow.</h2>
+  <div class="grid3">
+    <div class="card phase"><h3>Month 0–1 · Field test</h3><p>2 sites, about 50 workers, with a labour NGO. Real speech from Bhojpuri, Bengali and Odia speakers; tune the parser; add Kannada voice. Host on HTTPS; installable web app.</p></div>
+    <div class="card phase"><h3>Month 1–4 · Pilot</h3><p>10 sites, 500 workers. Contractor onboarding through builders. Weekly payday check-ins by voice survey. Add a missed-call line for keypad phones.</p></div>
+    <div class="card phase"><h3>Month 4+ · Scale</h3><p>Partner with one state welfare board or union to accept the record as supporting proof. Expand to Pune, Hyderabad and Delhi NCR, where migrant construction labour is concentrated.</p></div>
+  </div>
+  <p style="margin-top:24px"><b>Free for workers, always.</b> Revenue later from builders and contractors (site attendance and wage records for compliance) and from NGOs and boards (verified worker records).</p>
+  <div class="foot"><span>Hisaab</span><span>12</span></div>
+</section>
+
+<!-- 13 -->
+<section class="s">
+  <p class="tag">How we’ll know it worked (pilot targets)</p>
+  <h2>Measured in rupees and registrations, not downloads.</h2>
+  <table>
+    <tr><th style="width:30%">Signal</th><th style="width:24%">Target</th><th>How measured</th></tr>
+    <tr><td><b>Daily use</b></td><td>70% log ≥ 5 days/week by month 2</td><td>Entries per worker per week</td></tr>
+    <tr><td><b>Speed</b></td><td>Under 15 seconds per day</td><td>Mic tap to “दर्ज हो गया”</td></tr>
+    <tr><td><b>Contractor confirmation</b></td><td>60% of days confirmed within a week</td><td>Reply links returned</td></tr>
+    <tr><td><b>Payday disputes</b></td><td>50% fewer</td><td>Short voice survey, before vs after</td></tr>
+    <tr><td><b>Welfare</b></td><td>100 workers reach 90 days and apply within 6 months</td><td>Records generated, applications filed (with NGO)</td></tr>
+  </table>
+  <div class="foot"><span>Targets, not results: the pilot has not run yet</span><span>13</span></div>
+</section>
+
+<!-- 14 -->
+<section class="s dark">
+  <p class="tag">Hisaab</p>
+  <h1 style="margin-top:110px;font-size:70px">Every day worked<br>should <span class="hl">count.</span></h1>
+  <p style="font-size:26px;max-width:880px">Ten seconds of speech, in the worker’s own words, turns into a record both sides agree on, and into a path to the welfare benefits already set aside for them.</p>
+  <p style="font-size:20px;margin-top:30px">Run it: <b>docker compose up --build</b> → http://localhost:8080 (Chrome or Edge)</p>
+  <div class="foot"><span>India Runs on Voice · Round 2</span><span>14</span></div>
+</section>
+
+<!-- 15 -->
+<section class="s">
+  <p class="tag">Sources</p>
+  <h2 style="font-size:34px">Figures used in this deck</h2>
+  <ul class="sources">
+    <li>Building and Other Construction Workers (Regulation of Employment and Conditions of Service) Act, 1996, Section 12: registration as beneficiary requires 18–60 years of age and at least 90 days of building or construction work in the preceding 12 months.</li>
+    <li>Ministry of Labour &amp; Employment, Press Information Bureau release (August 2024): about 5.7 crore workers registered with BOCW Welfare Boards of States/UTs as on 30.06.2024. labour.gov.in/sites/default/files/pib2047450.pdf</li>
+    <li>Rajya Sabha, Ministry of Labour &amp; Employment, answer (2022): 5,06,31,758 BOC workers registered as on 01.11.2022, and ₹38,209.59 crore with the welfare boards. rsdebate.nic.in</li>
+    <li>Code on Social Security, 2020: subsumes the BOCW welfare provisions; state rules for proof of work should be checked at implementation.</li>
+  </ul>
+  <p style="font-size:16px;margin-top:20px">Personas, sites and names in the prototype (Ramesh, Raju, Suresh, Whitefield, HSR Layout) are illustrative demo data, not real people or records.</p>
+  <div class="foot"><span>Hisaab</span><span>15</span></div>
+</section>
+
+</body>
+</html>

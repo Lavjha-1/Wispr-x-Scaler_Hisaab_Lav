@@ -1,0 +1,7 @@
+services:
+  hisaab:
+    build: .
+    image: hisaab:latest
+    ports:
+      - "8080:8080"
+    restart: unless-stopped
