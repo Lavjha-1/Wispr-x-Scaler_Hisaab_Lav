@@ -1,6 +1,6 @@
-# Pitch deck: slide by slide
+# Pitch deck
 
-The built deck is [Hisaab-pitch-deck.pdf](Hisaab-pitch-deck.pdf) (15 slides, 16:9). It is generated from [pitch/deck.html](pitch/deck.html) with `node e2e/make-deck.mjs`. The judges "read the words, not the pictures", so every slide makes its point in text, and the screenshots support it.
+The final deck is [Hisaab-pitch-deck.pdf](Hisaab-pitch-deck.pdf) (also as [Hisaab-pitch-deck.pptx](Hisaab-pitch-deck.pptx)): 15 slides, 16:9, designed in Canva with action titles, sourced figures and real app screenshots. [pitch/deck.html](pitch/deck.html) is an earlier HTML draft of the same story.
 
 **Visual direction:** warm paper (#F3EFE6), ink (#1B1A17), safety-helmet yellow (#FFC21A) as the single accent, and brick (#B4461D) for labels. Big, confident headlines with one highlighted phrase. Real app screenshots only. Dark slides for the title, the insight and the close.
 
