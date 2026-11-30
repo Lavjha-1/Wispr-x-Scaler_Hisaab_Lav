@@ -13,6 +13,8 @@ Hisaab reads it back ("आज, राजू जी, पूरा दिन, ₹2
 
 ![Hisaab on desktop](docs/screenshots/00-desktop.png)
 
+**Start:** `docker compose up --build` (no API keys needed; open in Chrome or Edge and allow the microphone)
+
 ---
 
 ## The core flow (about 60 seconds)
