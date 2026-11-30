@@ -13,23 +13,7 @@ Hisaab reads it back ("आज, राजू जी, पूरा दिन, ₹2
 
 ![Hisaab on desktop](docs/screenshots/00-desktop.png)
 
----
-
-## Run it (one command)
-
-```bash
-docker compose up --build
-```
-
-Then open **http://localhost:8080** in **Chrome or Edge** and allow the microphone.
-
-No API keys, no accounts and no environment variables are needed.
-
-Without Docker (Node 18 or newer, no `npm install` needed):
-
-```bash
-node server.js        # http://localhost:8080
-```
+--
 
 > The microphone only works on `localhost` or over HTTPS (a browser rule). To try it on a phone, use the deployed HTTPS link, or open the app from `localhost` on that phone.
 
@@ -113,10 +97,6 @@ cd e2e && npm install && cd ..   # playwright-core only (uses installed Microsof
 npm run test:e2e                 # 33 browser checks, screenshots → docs/screenshots/
 ```
 
-The browser tests replace the microphone with a stand-in recogniser that returns scripted Hindi sentences. Everything after speech-to-text is the real app. See [docs/TESTING.md](docs/TESTING.md).
-
----
-
 ## Deploying a live link (optional)
 
 The app is static (`public/`). Any static HTTPS host works:
@@ -132,19 +112,5 @@ HTTPS is required for the microphone.
 | Mic button is grey / "Voice needs Chrome or Edge" | Firefox has no speech recognition. Use Chrome or Edge, or type with the keyboard button |
 | "Microphone permission was blocked" | Click the lock icon in the address bar → allow microphone → reload |
 | Replies are shown but not spoken | The browser has no Hindi voice. On Windows, add Hindi under Settings → Time & language → Speech. Chrome includes "Google हिन्दी" |
-| Mic does not work on a phone over `http://<ip>:8080` | Browsers block the mic on plain HTTP. Use the HTTPS deployment |
+| Mic does not work on a phone| Browsers block the mic on plain HTTP. Use the HTTPS deployment |
 | Want a clean start | Menu (⋯) → Reset demo data |
-
-## Pitch and demo material
-
-- Pitch deck: [docs/Hisaab-pitch-deck.pdf](docs/Hisaab-pitch-deck.pdf) (source: [docs/PITCH_DECK.md](docs/PITCH_DECK.md))
-- Video handoff: [DEMO_STORY.md](DEMO_STORY.md), [DEMO_VOICEOVER.md](DEMO_VOICEOVER.md), [DEMO_SHOTLIST.md](DEMO_SHOTLIST.md), [DEMO_RECORDING_GUIDE.md](DEMO_RECORDING_GUIDE.md), [DEMO_AI_VIDEO_AGENT_PROMPT.md](DEMO_AI_VIDEO_AGENT_PROMPT.md)
-
-## Limitations
-
-- One device per worker, with no backup or sync. Clearing browser data clears the record.
-- Contractor confirmation is a soft signal. It is not a legally verified signature.
-- The welfare-board rules come from the BOCW Act, 1996, Section 12. The **Code on Social Security, 2020** is replacing that Act, so the exact proof that boards accept should be checked state by state.
-- The rule engine understands the vocabulary of this task, not open conversation.
-
-MIT licence.
