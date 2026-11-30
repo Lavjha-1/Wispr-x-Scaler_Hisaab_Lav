@@ -13,10 +13,6 @@ Hisaab reads it back ("आज, राजू जी, पूरा दिन, ₹2
 
 ![Hisaab on desktop](docs/screenshots/00-desktop.png)
 
---
-
-> The microphone only works on `localhost` or over HTTPS (a browser rule). To try it on a phone, use the deployed HTTPS link, or open the app from `localhost` on that phone.
-
 ---
 
 ## The core flow (about 60 seconds)

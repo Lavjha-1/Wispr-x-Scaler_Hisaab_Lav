@@ -3,3 +3,6 @@ e2e/node_modules/
 .DS_Store
 *.log
 .env
+
+# private production notes (kept locally, not published)
+DEMO_*.md
